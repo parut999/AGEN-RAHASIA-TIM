@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Website Kelompok</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background: linear-gradient(270deg,#ff416c,#ff4b2b,#1e3c72,#2a5298,#00c6ff);
+    background-size:1000% 1000%;
+    animation:bgMove 20s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.box{
+    background:rgba(255,255,255,0.15);
+    padding:80px;
+    border-radius:30px;
+    backdrop-filter:blur(25px);
+    box-shadow:0 0 80px rgba(255,255,255,0.6);
+    width:600px;
+    animation:fade 1.5s ease;
+}
+
+@keyframes fade{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+
+button{
+    margin-top:30px;
+    padding:18px 60px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.15);
+}
+
+/* OBJECT STYLE */
+.obj{
+    position:absolute;
+    opacity:0.4;
+    animation:float 20s infinite linear;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(0deg);}
+    100%{transform:translateY(-10vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1 style="font-size:45px;">🌟 WEBSITE KELOMPOK AGEN RAHASIA 🌟</h1>
+<a href="tim.html"><button>MASUK KE TIM</button></a>
+</div>
+
+<script>
+// GENERATE BANYAK OBJECT RANDOM
+for(let i=0;i<60;i++){
+    let o=document.createElement("div");
+    o.className="obj";
+
+    let size=Math.random()*50+20;
+    o.style.width=size+"px";
+    o.style.height=size+"px";
+    o.style.left=Math.random()*100+"%";
+
+    let colors=["#fff","#00ffe7","#ff00c8","#ffd700","#00c6ff","#ff416c"];
+    o.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+    // random shape
+    let shape=Math.floor(Math.random()*3);
+    if(shape==0){
+        o.style.borderRadius="50%"; // bulat
+    }else if(shape==1){
+        o.style.borderRadius="10px"; // kotak
+    }else{
+        o.style.clipPath="polygon(50% 0%, 0% 100%, 100% 100%)"; // segitiga
+    }
+
+    o.style.animationDuration=(10+Math.random()*20)+"s";
+    document.body.appendChild(o);
+}
+</script>
+
+</body>
+</html>
